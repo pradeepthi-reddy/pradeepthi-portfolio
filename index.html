@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8fb" />
+  <meta name="description" content="Pradeepthi Pentareddy's portfolio. AI/ML student building thoughtful, data-powered applications." />
+  <title>Pradeepthi Pentareddy | AI/ML Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fff9fb; --white: #fff; --ink: #302532; --muted: #806d7b;
+      --pink: #d982ad; --pink-dark: #ad5f88; --pink-soft: #f8e5ee;
+      --lilac: #eee8f8; --line: #f0dce6; --shadow: 0 18px 55px rgba(119, 65, 91, .09);
+      --mono: "DM Mono", monospace; --sans: "DM Sans", sans-serif; --serif: "Playfair Display", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .13; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"); }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; padding: 14px 5vw; backdrop-filter: blur(18px); background: rgba(255,249,251,.82); border-bottom: 1px solid rgba(240,220,230,.8); }
+    nav { max-width: 1120px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; letter-spacing: -.04em; }
+    .brand span { color: var(--pink-dark); }
+    .nav-links { display: flex; gap: 27px; align-items: center; font:  .72rem var(--mono); color: var(--muted); }
+    .nav-links a:hover { color: var(--pink-dark); }
+    .nav-cta { border: 1px solid #e8c7d8; border-radius: 999px; padding: 10px 16px; color: var(--pink-dark); background: #fff; }
+    .menu-btn { display:none; border:0; background:transparent; color:var(--ink); font-size:1.4rem; }
+    main { overflow: hidden; }
+    .hero { max-width: 1120px; margin: auto; min-height: 690px; padding: 100px 5vw 90px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 55px; position: relative; }
+    .eyebrow, .section-kicker { font: .7rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pink-dark); }
+    .availability { display:inline-flex; align-items:center; gap:9px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:9px 13px; color:var(--muted); font-size:.72rem; margin-bottom:25px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#87b99c; box-shadow:0 0 0 4px #eaf5ee; }
+    h1 { font: 500 clamp(3.5rem, 7vw, 6.6rem)/.98 var(--serif); letter-spacing:-.065em; margin:0 0 22px; }
+    h1 em { color:var(--pink-dark); font-weight:500; }
+    .hero-copy { color:var(--muted); line-height:1.85; max-width:480px; font-size:1rem; }
+    .hero-copy strong { color:var(--ink); font-weight:600; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; gap:10px; border-radius:999px; padding:14px 20px; font-size:.82rem; font-weight:600; transition:.25s ease; }
+    .btn-primary { background:var(--ink); color:white; box-shadow:0 10px 25px rgba(48,37,50,.15); }
+    .btn-primary:hover { transform:translateY(-3px); background:var(--pink-dark); }
+    .btn-secondary { border:1px solid var(--line); background:white; color:var(--ink); }
+    .btn-secondary:hover { border-color:var(--pink); transform:translateY(-3px); }
+    .hero-note { margin-top:35px; font: .68rem var(--mono); color:#a28d9b; }
+    .hero-art { min-height:460px; position:relative; display:grid; place-items:center; }
+    .orbit { width:min(390px, 85vw); aspect-ratio:1; border:1px solid #efd8e4; border-radius:50%; position:absolute; animation: spin 35s linear infinite; }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px dashed #e8cbd9; border-radius:50%; inset:34px; }
+    .orbit:after { inset:75px; border-style:solid; opacity:.65; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .profile-card { width:290px; min-height:340px; padding:25px; border:1px solid #f0dce6; border-radius:28px; background:linear-gradient(145deg,#fff 10%,#fff5f9 100%); box-shadow:var(--shadow); position:relative; z-index:1; transform:rotate(-3deg); }
+    .card-top { display:flex; justify-content:space-between; color:#a98b9b; font: .62rem var(--mono); }
+    .avatar-art { height:185px; margin:20px 0; border-radius:20px; background:linear-gradient(145deg,#f8e2ed,#eee8f8); display:grid; place-items:center; position:relative; overflow:hidden; }
+    .avatar-art .orb { width:118px; height:118px; border-radius:50%; background:linear-gradient(145deg,#fff,#e9b9d0); box-shadow:inset -12px -12px 25px #dca3bf, 0 15px 30px #d6a4bd66; position:relative; }
+    .avatar-art .orb:before { content:"♡"; position:absolute; font-size:4rem; color:#fff; left:34px; top:23px; }
+    .spark { position:absolute; color:#bd78a0; font-size:1.5rem; }
+    .spark.s1 { top:25px; left:28px; } .spark.s2 { right:30px; bottom:27px; font-size:2rem; }
+    .profile-card h3 { font: 1.55rem var(--serif); margin:0 0 5px; }
+    .profile-card p { font: .65rem var(--mono); color:var(--muted); margin:0; }
+    .float-tag { position:absolute; z-index:2; padding:12px 15px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow); font: .68rem var(--mono); color:var(--muted); }
+    .float-tag b { color:var(--pink-dark); font-weight:500; }
+    .tag-one { top:55px; right:0; transform:rotate(5deg); } .tag-two { bottom:65px; left:-5px; transform:rotate(-5deg); }
+    .bow { position:absolute; top:24px; right:13%; color:#d78eb1; font-size:2rem; transform:rotate(14deg); }
+    section { padding:100px 5vw; }
+    .section-inner { max-width:1120px; margin:auto; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:25px; margin-bottom:42px; }
+    h2 { font:500 clamp(2.5rem,5vw,4rem)/1.05 var(--serif); letter-spacing:-.05em; margin:10px 0 0; }
+    h2 em { color:var(--pink-dark); }
+    .section-intro { max-width:390px; color:var(--muted); line-height:1.8; font-size:.88rem; }
+    .about { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; align-items:center; }
+    .about-copy { color:var(--muted); line-height:1.95; font-size:.95rem; }
+    .about-copy strong { color:var(--ink); }
+    .quote-card { padding:35px; border-radius:25px; background:linear-gradient(135deg,#f9e8f0,#f2edf9); position:relative; }
+    .quote-card .quote-mark { font:4rem var(--serif); color:#cb8eac; line-height:.8; }
+    .quote-card p { font:italic 1.55rem/1.5 var(--serif); color:#654b5d; margin:18px 0 24px; }
+    .quote-card small { font: .65rem var(--mono); color:#98778b; }
+    .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .skill-card { padding:22px; background:#fff; border:1px solid var(--line); border-radius:18px; transition:.25s; }
+    .skill-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#e5bfd2; }
+    .skill-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--pink-soft); color:var(--pink-dark); font-size:1.1rem; margin-bottom:18px; }
+    .skill-card h3 { font-size:.9rem; margin:0 0 7px; } .skill-card p { font-size:.72rem; line-height:1.6; color:var(--muted); margin:0; }
+    .projects { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .project { border:1px solid var(--line); border-radius:23px; overflow:hidden; background:#fff; transition:.25s; }
+    .project:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .project-visual { height:185px; padding:22px; position:relative; overflow:hidden; display:flex; align-items:end; justify-content:space-between; }
+    .project-visual.pink { background:linear-gradient(135deg,#f9e4ed,#f5d5e4); }
+    .project-visual.lilac { background:linear-gradient(135deg,#eee8f8,#e1d9f0); }
+    .project-visual.cream { background:linear-gradient(135deg,#fbefe6,#f7e2dc); }
+    .project-visual.rose { background:linear-gradient(135deg,#f7e5eb,#f3d9e2); }
+    .visual-label { font: .65rem var(--mono); color:#896c7c; letter-spacing:.08em; }
+    .visual-glyph { position:absolute; right:28px; top:22px; font-size:5rem; opacity:.58; color:#a65e85; }
+    .mini-chart { display:flex; align-items:end; gap:7px; height:75px; position:absolute; bottom:25px; right:32px; }
+    .mini-chart i { display:block; width:12px; border-radius:8px 8px 3px 3px; background:#c57da1; opacity:.65; }
+    .mini-chart i:nth-child(1){height:25px}.mini-chart i:nth-child(2){height:47px}.mini-chart i:nth-child(3){height:35px}.mini-chart i:nth-child(4){height:65px}.mini-chart i:nth-child(5){height:52px}
+    .project-body { padding:23px; }
+    .project-meta { display:flex; justify-content:space-between; gap:12px; color:#a18796; font: .62rem var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+    .project h3 { font:1.55rem var(--serif); margin:13px 0 8px; }
+    .project-body p { color:var(--muted); line-height:1.75; font-size:.8rem; margin:0 0 18px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; }
+    .chip { padding:6px 9px; border-radius:999px; background:#fbf0f5; color:#98617e; font: .61rem var(--mono); }
+    .project-link { display:inline-flex; align-items:center; gap:7px; margin-top:20px; color:var(--pink-dark); font-size:.75rem; font-weight:700; }
+    .project-link:hover { gap:12px; }
+    .education-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .edu-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:25px; }
+    .edu-card .year { font: .65rem var(--mono); color:var(--pink-dark); }
+    .edu-card h3 { font:1.35rem var(--serif); margin:12px 0 7px; }
+    .edu-card p { color:var(--muted); font-size:.8rem; line-height:1.7; margin:0; }
+    .contact { background:linear-gradient(135deg,#f8e6ef,#f1eafa); text-align:center; }
+    .contact .section-kicker { color:#9b5e80; }
+    .contact h2 { max-width:700px; margin:12px auto 18px; }
+    .contact p { max-width:500px; margin:0 auto; color:#806b7c; line-height:1.8; font-size:.9rem; }
+    .contact-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    footer { padding:25px 5vw; background:var(--paper); }
+    .footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:15px; color:#a18d9a; font: .65rem var(--mono); }
+    .footer-inner a { color:var(--pink-dark); }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; padding-top:75px; text-align:center; gap:25px; }
+      .hero-copy { margin:auto; } .hero-actions { justify-content:center; } .hero-note { margin-top:25px; }
+      .hero-art { min-height:420px; } .tag-one { right:5%; } .tag-two { left:5%; }
+      .about-grid { grid-template-columns:1fr; gap:30px; } .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .section-heading { display:block; } .section-intro { margin-top:15px; }
+    }
+    @media (max-width:560px) {
+      .nav-wrap { padding:12px 5vw; } .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:60px; left:0; right:0; padding:20px 5vw; background:rgba(255,249,251,.98); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .nav-links.open { display:flex; } .nav-cta { display:none; }
+      .hero { min-height:auto; padding:70px 6vw 55px; } .hero-art { min-height:360px; }
+      .profile-card { width:250px; min-height:305px; } .avatar-art { height:155px; }
+      .orbit { width:310px; } .tag-one { top:15px; } .tag-two { bottom:25px; }
+      section { padding:72px 6vw; } .project-grid,.education-grid { grid-template-columns:1fr; }
+      .skills-grid { gap:10px; } .skill-card { padding:17px; }
+      .footer-inner { flex-direction:column; text-align:center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#home">pradeepthi<span>.</span>dev <span>♡</span></a>
+      <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#education">EDUCATION</a><a href="#contact">CONTACT</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let's connect ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-content">
+        <div class="availability"><span class="dot"></span> Open to learning & opportunities</div>
+        <div class="eyebrow">AI / MACHINE LEARNING · INDIA</div>
+        <h1>Hi, I'm<br><em>Pradeepthi.</em> <span style="font:2.4rem var(--sans);color:#d982ad">♡</span></h1>
+        <p class="hero-copy">An AI & ML student who loves turning curious questions into <strong>thoughtful, data-powered applications.</strong> I build, experiment, learn, and make technology a little more human.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Say hello <span>♡</span></a>
+        </div>
+        <div class="hero-note">CURRENTLY COLLECTING IDEAS, DATA & LITTLE WINS ✧</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative portfolio illustration">
+        <div class="orbit"></div><div class="bow">୨୧</div>
+        <div class="float-tag tag-one">model.status <b>learning</b></div>
+        <div class="float-tag tag-two">made with <b>curiosity ♡</b></div>
+        <div class="profile-card">
+          <div class="card-top"><span>PRADEEPTHI / PORTFOLIO</span><span>01 — 04</span></div>
+          <div class="avatar-art"><span class="spark s1">✧</span><div class="orb"></div><span class="spark s2">♡</span></div>
+          <h3>Curious by nature.</h3><p>BUILDING WITH DATA & HEART.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="about" id="about">
+      <div class="section-inner about-grid">
+        <div class="reveal">
+          <div class="section-kicker">01 / A LITTLE INTRO</div>
+          <h2>Brains, bytes<br>& a little <em>pink.</em></h2>
+        </div>
+        <div class="reveal">
+          <p class="about-copy">I'm <strong>Pradeepthi Pentareddy</strong>, pursuing a <strong>B.Tech in Artificial Intelligence & Machine Learning</strong>. I'm interested in using data and machine learning to understand problems and build practical solutions. From preparing datasets to training models and creating interactive interfaces, I enjoy exploring the whole process.</p>
+          <p class="about-copy">I believe good technology should be useful, understandable, and thoughtfully designed. I'm always learning something new and looking for opportunities to grow as a developer.</p>
+          <div class="chips"><span class="chip">Problem solving</span><span class="chip">Machine learning</span><span class="chip">Building & learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><div class="section-kicker">02 / MY TOOLKIT</div><h2>Things I work <em>with.</em></h2></div><p class="section-intro">A growing toolkit for turning ideas into working projects. Always room for one more skill.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Programming</h3><p>Python · Java · Object-oriented programming</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">✳</div><h3>Machine Learning</h3><p>Classification · Model evaluation · Feature engineering</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">▤</div><h3>Data & Analytics</h3><p>SQL · Data preprocessing · Power BI · Visualization</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Tools & Apps</h3><p>Streamlit · Git · GitHub · VS Code</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><div class="section-kicker">03 / SELECTED WORK</div><h2>Made with <em>curiosity.</em></h2></div><p class="section-intro">A few projects where I get to experiment with data, models, and real-world problem solving.</p></div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-visual pink"><span class="visual-label">CUSTOMER ANALYTICS / 01</span><span class="visual-glyph">♡</span><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-body"><div class="project-meta"><span>Machine learning</span><span>01 / 04</span></div><h3>ChurnShield</h3><p>A customer churn prediction application that uses machine learning to identify customers who may be likely to leave and explore retention insights.</p><div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Streamlit</span><span class="chip">SHAP</span></div><a class="project-link" href="https://github.com/pradeepthi-reddy/ChurnShield" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual lilac"><span class="visual-label">SPORTS PREDICTION / 02</span><span class="visual-glyph">⚽</span><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-body"><div class="project-meta"><span>Predictive modelling</span><span>02 / 04</span></div><h3>IntelliMatch</h3><p>A football match outcome prediction project exploring international matches and team rankings to estimate home, away, and draw probabilities.</p><div class="chips"><span class="chip">Python</span><span class="chip">Random Forest</span><span class="chip">Streamlit</span><span class="chip">Pandas</span></div><a class="project-link" href="https://github.com/pradeepthi-reddy/football-match-predictor" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual cream"><span class="visual-label">FINTECH / 03</span><span class="visual-glyph">✧</span><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-body"><div class="project-meta"><span>Classification</span><span>03 / 04</span></div><h3>Credit Risk Classification</h3><p>A machine learning project using applicant and credit attributes to classify credit risk, compare models, and examine important predictive features.</p><div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Classification</span><span class="chip">Streamlit</span></div><a class="project-link" href="https://github.com/pradeepthi-reddy/credit-risk-classification" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+          <article class="project reveal">
+            <div class="project-visual rose"><span class="visual-label">EDTECH / 04</span><span class="visual-glyph">✿</span><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-body"><div class="project-meta"><span>Student analytics</span><span>04 / 04</span></div><h3>Student Performance Prediction</h3><p>A prediction app exploring student performance data and applying feature selection with a classification model.</p><div class="chips"><span class="chip">Python</span><span class="chip">Linear SVC</span><span class="chip">Streamlit</span><span class="chip">Scikit-learn</span></div><a class="project-link" href="https://github.com/pradeepthi-reddy/Student-Performance-App" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-inner">
+        <div class="section-heading reveal"><div><div class="section-kicker">04 / THE LEARNING CURVE</div><h2>Growing one step <em>at a time.</em></h2></div><p class="section-intro">The foundations behind the work, with plenty more chapters still being written.</p></div>
+        <div class="education-grid">
+          <article class="edu-card reveal"><div class="year">CURRENTLY PURSUING</div><h3>B.Tech · Artificial Intelligence & Machine Learning</h3><p>Building foundations in programming, data structures, databases, machine learning, and intelligent systems. Geethanjali College of Engineering and Technology · Expected graduation: 2028.</p></article>
+          <article class="edu-card reveal"><div class="year">CONTINUOUS LEARNING</div><h3>Projects, practice & exploration</h3><p>Learning by building practical applications, experimenting with models, and improving how I communicate technical ideas. Add verified certifications or training here.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-inner reveal">
+        <div class="section-kicker">05 / YOUR TURN</div>
+        <h2>Have a project in mind?<br><em>Let's make it happen.</em></h2>
+        <p>I'm always happy to connect, learn about interesting opportunities, and talk about technology, data, and ideas worth building.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:pradeepthi.209@gmail.com">Email me ↗</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/pradeepthi-reddy-129203311" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/pradeepthi-reddy" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><span>© <span id="year"></span> PRADEEPTHI PENTAREDDY · MADE WITH ♡ & CURIOSITY</span><a href="#home">Back to top ↑</a><span>DESIGNED IN A SOFT PINK STATE OF MIND</span></div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-btn");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
